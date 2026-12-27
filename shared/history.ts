@@ -1,4 +1,16 @@
-import type { PaseoAgentTimelineHandle } from "@getpaseo/client";
+// Keep the shared module installable without a local SDK checkout.
+type Cursor = { epoch: string; seq: number };
+type TimelineReader = {
+  refetch(options: { limit: number; direction?: "before"; cursor?: Cursor }): Promise<{
+    epoch: string;
+    error?: string | null;
+    staleCursor?: boolean;
+    hasOlder: boolean;
+    startCursor?: Cursor | null;
+    agent?: { cwd?: string | null } | null;
+    entries: { item: Item; seqEnd: number }[];
+  }>;
+};
 export type Turn = {
   seq?: number;
   epoch?: string;
@@ -8,7 +20,7 @@ export type Turn = {
   files: Map<string, string>;
 };
 export async function history(
-  t: Pick<PaseoAgentTimelineHandle, "refetch">,
+  t: TimelineReader,
   cancelled = () => false,
   limit = 100
 ) {
