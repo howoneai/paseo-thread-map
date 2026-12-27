@@ -1,0 +1,13 @@
+{
+  "id": "thread-map",
+  "name": "Thread Map",
+  "description": "Search a Paseo conversation by prompt or reply and open files and links from each turn.",
+  "requirements": { "paseo": ">=0.21.1" },
+  "media": ["assets/turns.png", "assets/outputs.png"],
+  "translations": {
+    "zh-CN": {
+      "name": "对话目录",
+      "description": "按提问和回复搜索当前对话，跳转到对应轮次，集中查看文件和链接。"
+    }
+  }
+}
